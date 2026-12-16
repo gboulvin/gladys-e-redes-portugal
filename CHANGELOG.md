@@ -12,6 +12,13 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the E-Redes (Portugal) integration, created from the Gladys JavaScript template.
+- First version of the E-Redes (Portugal) integration: cloud smart meter (one per CPE) with quarter-hour consumption, average power and daily consumption, published with their own timestamps.
+- Scene trigger `new_reading`, scene action `refresh_readings`, dashboard widget `consumption`, and a "Test the E-Redes connection" button.
+- Manifest texts and documentation in English, French, German and Spanish; declared for Portugal (`PT`), cloud transport.
+- The SDK `@gladysassistant/integration-sdk` is at its latest version (0.16.1).
+
+### Removed
+
+- The template's demo devices, weather driver, demo scene trigger/action and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-e-redes-portugal/commits/main

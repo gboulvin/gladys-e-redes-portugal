@@ -1,12 +1,12 @@
 # E-Redes (Portugal)
 
-Consommation quart-horaire des compteurs portugais
+Quarter-hour consumption of Portuguese smart meters.
 
-_Intégration E-Redes (Portugal) pour Gladys Assistant._
+Cloud integration: reads the quarter-hour consumption of a Portuguese E-Redes smart meter (Balcão Digital account + CPE). The E-Redes client lives in `src/eredes.js`.
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
-> Status: in development. Follow the progress in the [issues](https://github.com/gboulvin/gladys-e-redes-portugal/issues).
+> Status: in development. The E-Redes endpoints in `src/eredes.js` still have to be checked against a real account. Follow the progress in the [issues](https://github.com/gboulvin/gladys-e-redes-portugal/issues).
 
 ## Install
 

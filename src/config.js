@@ -1,45 +1,39 @@
 // -----------------------------------------------------------------------------
-// Integration configuration.
-//
-// The configuration is filled in by the user in Gladys, from the `config_schema`
-// declared in `gladys-assistant-integration.json`. The SDK fetches it for you
-// (`gladys.getConfig()`) and notifies you of every change through
-// `gladys.onConfigUpdated()`.
-//
-// This module only provides defaults and normalizes the received object, so the
-// rest of the code never has to deal with `undefined`.
+// Integration configuration, filled in by the user from the manifest
+// `config_schema`. Defaults MUST mirror the manifest `default` values.
 // -----------------------------------------------------------------------------
 
-// Defaults: they MUST stay consistent with the `default` values declared in the
-// `config_schema` of the manifest.
 export const DEFAULT_CONFIG = {
-  latitude: 48.8566, // Paris
-  longitude: 2.3522,
-  unit: 'celsius', // 'celsius' | 'fahrenheit'
-  // Seconds between two reads of the polled sensors. Gladys polls at most once
-  // a minute: slower intervals are applied by skipping polls (see
-  // createPoller in src/devices/index.js).
-  poll_frequency: 300,
-  // Reserved key (NOT in config_schema): because the manifest declares both
-  // 'local' and 'cloud' in its `transports` field, Gladys shows a standard
-  // "Prefer the local connection" toggle and sends the user's choice here.
-  // Read-only for the integration; defaults to true.
-  GLADYS_PREFER_LOCAL: true,
+  email: '',
+  password: '',
+  // CPE: the meter point identifier printed on the electricity bill
+  // (PT0002 + 12 digits + 2 letters).
+  cpe: '',
+  // Seconds between two reads. E-Redes publishes quarter-hour data with a
+  // delay, so reading more than every 15 minutes brings nothing.
+  poll_frequency: 3600,
 };
 
 /**
- * Merge the user config with the defaults.
+ * Merge the user config with the defaults and force the types.
  * @param {Record<string, unknown>} raw config returned by the SDK
  */
 export function normalizeConfig(raw = {}) {
+  const poll = Number(raw.poll_frequency ?? DEFAULT_CONFIG.poll_frequency);
   return {
     ...DEFAULT_CONFIG,
     ...raw,
-    // Force the types: config may arrive as strings from a form.
-    latitude: Number(raw.latitude ?? DEFAULT_CONFIG.latitude),
-    longitude: Number(raw.longitude ?? DEFAULT_CONFIG.longitude),
-    poll_frequency: Number(raw.poll_frequency ?? DEFAULT_CONFIG.poll_frequency),
-    // The preference is a boolean; anything but an explicit false means true.
-    GLADYS_PREFER_LOCAL: raw.GLADYS_PREFER_LOCAL !== false,
+    email: String(raw.email ?? '').trim(),
+    password: String(raw.password ?? ''),
+    // Spaces and case are noise when the user copies the CPE from a bill.
+    cpe: String(raw.cpe ?? '')
+      .replace(/\s+/g, '')
+      .toUpperCase(),
+    poll_frequency: Number.isFinite(poll) && poll >= 900 ? poll : DEFAULT_CONFIG.poll_frequency,
   };
+}
+
+/** True when the credentials and the CPE needed to reach E-Redes are filled in. */
+export function isConfigured(config) {
+  return Boolean(config.email && config.password && config.cpe);
 }
