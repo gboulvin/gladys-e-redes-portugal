@@ -3,177 +3,269 @@
   "type": "device",
   "name": "E-Redes (Portugal)",
   "description": {
-    "en": "Consommation quart-horaire des compteurs portugais",
-    "fr": "Intégration E-Redes (Portugal) pour Gladys Assistant.",
-    "de": "E-Redes (Portugal)-Integration für Gladys Assistant.",
-    "es": "Integración de E-Redes (Portugal) para Gladys Assistant."
+    "en": "Quarter-hour electricity consumption of Portuguese E-Redes smart meters",
+    "fr": "Consommation quart-horaire des compteurs électriques portugais E-Redes",
+    "de": "Viertelstündlicher Stromverbrauch portugiesischer E-Redes-Smart-Meter",
+    "es": "Consumo eléctrico cuarto-horario de los contadores portugueses E-Redes"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-e-redes-portugal:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-e-redes-portugal/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with your E-Redes Balcão Digital account and enter the CPE of your meter (printed on your bill). The meter must be a smart meter (contador inteligente).",
+        "fr": "Connectez-vous avec votre compte E-Redes Balcão Digital et saisissez le CPE de votre compteur (sur votre facture). Le compteur doit être intelligent (contador inteligente).",
+        "de": "Melden Sie sich mit Ihrem E-Redes-Balcão-Digital-Konto an und geben Sie die CPE Ihres Zählers ein (auf der Rechnung). Es muss ein Smart Meter sein (contador inteligente).",
+        "es": "Inicie sesión con su cuenta de E-Redes Balcão Digital e indique el CPE de su contador (en la factura). Debe ser un contador inteligente."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://balcaodigital.e-redes.pt",
+          "label": {
+            "en": "E-Redes Balcão Digital",
+            "fr": "E-Redes Balcão Digital",
+            "de": "E-Redes Balcão Digital",
+            "es": "E-Redes Balcão Digital"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "E-mail",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "name@example.com",
+        "fr": "nom@exemple.com",
+        "de": "name@beispiel.de",
+        "es": "nombre@ejemplo.com"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "cpe",
+      "type": "string",
+      "label": {
+        "en": "CPE (meter point)",
+        "fr": "CPE (point de livraison)",
+        "de": "CPE (Zählpunkt)",
+        "es": "CPE (punto de suministro)"
+      },
+      "description": {
+        "en": "Your meter point identifier, starting with PT0002.",
+        "fr": "L'identifiant de votre point de livraison, commençant par PT0002.",
+        "de": "Die Kennung Ihres Zählpunkts, beginnend mit PT0002.",
+        "es": "El identificador de su punto de suministro, que empieza por PT0002."
+      },
+      "placeholder": {
+        "en": "PT0002000012345678AB",
+        "fr": "PT0002000012345678AB",
+        "de": "PT0002000012345678AB",
+        "es": "PT0002000012345678AB"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often E-Redes is queried, in seconds (15 minutes minimum: the data is quarter-hourly).",
+        "fr": "Fréquence d'interrogation d'E-Redes, en secondes (15 minutes minimum : les données sont quart-horaires).",
+        "de": "Wie oft E-Redes abgefragt wird, in Sekunden (mindestens 15 Minuten: die Daten sind viertelstündlich).",
+        "es": "Frecuencia de consulta a E-Redes, en segundos (mínimo 15 minutos: los datos son cuarto-horarios)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 3600,
+      "min": 900,
+      "max": 86400
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the E-Redes connection",
+        "fr": "Tester la connexion E-Redes",
+        "de": "E-Redes-Verbindung testen",
+        "es": "Probar la conexión con E-Redes"
+      },
+      "timeout_seconds": 45
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "new_reading",
+      "label": {
+        "en": "New consumption data",
+        "fr": "Nouvelles données de consommation",
+        "de": "Neue Verbrauchsdaten",
+        "es": "Nuevos datos de consumo"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "New quarter-hours were received from E-Redes.",
+        "fr": "De nouveaux quarts d'heure ont été reçus d'E-Redes.",
+        "de": "Neue Viertelstunden wurden von E-Redes empfangen.",
+        "es": "Se recibieron nuevos cuartos de hora de E-Redes."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Meter",
+            "fr": "Compteur",
+            "de": "Zähler",
+            "es": "Contador"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "key": "kwh",
+          "type": "number",
+          "label": {
+            "en": "Latest quarter-hour (kWh)",
+            "fr": "Dernier quart d'heure (kWh)",
+            "de": "Letzte Viertelstunde (kWh)",
+            "es": "Último cuarto de hora (kWh)"
+          }
+        },
+        {
+          "key": "power_kw",
+          "type": "number",
+          "label": {
+            "en": "Average power (kW)",
+            "fr": "Puissance moyenne (kW)",
+            "de": "Durchschnittsleistung (kW)",
+            "es": "Potencia media (kW)"
+          }
+        },
+        {
+          "key": "day_kwh",
+          "type": "number",
+          "label": {
+            "en": "Consumption today (kWh)",
+            "fr": "Consommation du jour (kWh)",
+            "de": "Verbrauch heute (kWh)",
+            "es": "Consumo de hoy (kWh)"
+          }
+        },
+        {
+          "key": "readings",
+          "type": "number",
+          "label": {
+            "en": "New quarter-hours",
+            "fr": "Nouveaux quarts d'heure",
+            "de": "Neue Viertelstunden",
+            "es": "Cuartos de hora nuevos"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_readings",
+      "label": {
+        "en": "Refresh the consumption",
+        "fr": "Rafraîchir la consommation",
+        "de": "Verbrauch aktualisieren",
+        "es": "Actualizar el consumo"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Fetch the latest quarter-hours from E-Redes now.",
+        "fr": "Récupère maintenant les derniers quarts d'heure d'E-Redes.",
+        "de": "Ruft jetzt die letzten Viertelstunden von E-Redes ab.",
+        "es": "Obtiene ahora los últimos cuartos de hora de E-Redes."
+      },
+      "timeout_seconds": 60,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "new_readings",
+          "type": "number",
+          "label": {
+            "en": "New quarter-hours",
+            "fr": "Nouveaux quarts d'heure",
+            "de": "Neue Viertelstunden",
+            "es": "Cuartos de hora nuevos"
+          }
+        },
+        {
+          "key": "latest_kwh",
+          "type": "number",
+          "label": {
+            "en": "Latest quarter-hour (kWh)",
+            "fr": "Dernier quart d'heure (kWh)",
+            "de": "Letzte Viertelstunde (kWh)",
+            "es": "Último cuarto de hora (kWh)"
+          }
+        },
+        {
+          "key": "latest_power_kw",
+          "type": "number",
+          "label": {
+            "en": "Average power (kW)",
+            "fr": "Puissance moyenne (kW)",
+            "de": "Durchschnittsleistung (kW)",
+            "es": "Potencia media (kW)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "consumption",
+      "label": {
+        "en": "Electricity consumption",
+        "fr": "Consommation électrique",
+        "de": "Stromverbrauch",
+        "es": "Consumo eléctrico"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Power, consumption today and freshness of the E-Redes data.",
+        "fr": "Puissance, consommation du jour et fraîcheur des données E-Redes.",
+        "de": "Leistung, Verbrauch heute und Aktualität der E-Redes-Daten.",
+        "es": "Potencia, consumo de hoy y actualidad de los datos de E-Redes."
+      },
+      "icon": "zap",
+      "action_timeout_seconds": 60
     }
-  ]
+  ],
+  "countries": ["PT"]
 }

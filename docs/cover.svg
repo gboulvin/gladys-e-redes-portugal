@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2a4a"/>
+      <stop offset="1" stop-color="#0e6b8c"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- meter -->
+  <rect x="290" y="70" width="220" height="190" rx="22" fill="#f4f7fa"/>
+  <rect x="318" y="98" width="164" height="56" rx="8" fill="#12324f"/>
+  <text x="400" y="138" font-family="DejaVu Sans, Arial, sans-serif" font-size="28" font-weight="700" fill="#7fe3a2" text-anchor="middle">0.25 kWh</text>
+  <circle cx="340" cy="206" r="14" fill="#e5342f"/>
+  <circle cx="400" cy="206" r="14" fill="#f2a900"/>
+  <circle cx="460" cy="206" r="14" fill="#2aa84a"/>
+  <!-- bolt -->
+  <path d="M410 290 L372 352 H398 L384 412 L440 336 H412 Z" fill="#f2c200"/>
+  <!-- quarter-hour bars -->
+  <g fill="#7fd1f0">
+    <rect x="70" y="440" width="26" height="40" rx="4"/>
+    <rect x="106" y="420" width="26" height="60" rx="4"/>
+    <rect x="142" y="450" width="26" height="30" rx="4"/>
+    <rect x="178" y="405" width="26" height="75" rx="4"/>
+    <rect x="214" y="430" width="26" height="50" rx="4"/>
+    <rect x="560" y="425" width="26" height="55" rx="4"/>
+    <rect x="596" y="400" width="26" height="80" rx="4"/>
+    <rect x="632" y="445" width="26" height="35" rx="4"/>
+    <rect x="668" y="415" width="26" height="65" rx="4"/>
+    <rect x="704" y="435" width="26" height="45" rx="4"/>
+  </g>
+  <text x="400" y="480" font-family="DejaVu Sans, Arial, sans-serif" font-size="64" font-weight="700" fill="#ffffff" text-anchor="middle">E-Redes</text>
+  <text x="400" y="516" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" fill="#bfe6f5" text-anchor="middle">Portugal · 15 min</text>
+</svg>

@@ -1,21 +1,25 @@
 # E-Redes (Portugal)
 
-E-Redes (Portugal)-Integration für Gladys Assistant.
+Viertelstündlicher Stromverbrauch portugiesischer E-Redes-Smart-Meter.
 
-## Installation
+## Voraussetzungen
 
-1. Öffnen Sie in Gladys **Integrationen** und dann den Store für externe Integrationen.
-2. Suchen Sie **E-Redes (Portugal)** und klicken Sie auf **Installieren**.
-3. Warten Sie, bis der Container gestartet ist: Die Integration erscheint in der Liste.
+Sie benötigen einen Smart Meter (contador inteligente) in Portugal, ein Konto im [E-Redes Balcão Digital](https://balcaodigital.e-redes.pt) und die CPE Ihres Zählers (PT0002…, auf der Rechnung).
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+Öffnen Sie den Tab **Konfiguration** und geben Sie E-Mail, Passwort, CPE und das Aktualisierungsintervall ein (mindestens 15 Minuten, standardmäßig eine Stunde). Mit **E-Redes-Verbindung testen** prüfen Sie das Konto. Fügen Sie den Zähler danach im Tab **Erkennung** hinzu.
 
 ## Verwendung
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+Der Zähler liefert drei Werte: Verbrauch der letzten Viertelstunde (kWh), Durchschnittsleistung (kW) und Tagesverbrauch (kWh, Tageswechsel um Mitternacht portugiesischer Zeit). Jede Viertelstunde wird mit eigenem Zeitstempel im Verlauf gespeichert, auch wenn E-Redes sie verspätet veröffentlicht.
+
+## Szenen und Dashboards
+
+- **Auslöser „Neue Verbrauchsdaten“**: wird nach jeder Aktualisierung mit neuen Viertelstunden ausgelöst; Variablen: kWh, Leistung, Verbrauch heute, Anzahl der Viertelstunden.
+- **Aktion „Verbrauch aktualisieren“**: ruft die Daten sofort ab; Ausgaben: neue Viertelstunden, letzte kWh, Leistung.
+- **Widget „Stromverbrauch“**: Leistung, Verbrauch heute, Aktualität der Daten und eine Aktualisieren-Schaltfläche.
 
 ## Hilfe
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-e-redes-portugal/issues).
+Eine Frage oder ein Problem? Fragen Sie im [Gladys-Community-Forum](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-e-redes-portugal/issues). Ihr Passwort wird nur an E-Redes gesendet und von Gladys gespeichert.
